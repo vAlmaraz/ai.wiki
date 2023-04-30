@@ -11,7 +11,7 @@ The idea is assigning a numeric value to each possible result, for example, a po
 So from the final nodes to the beginning, each node will be assigned the result value. When there are different branches that reach to different results, we assign the value of the player who plays now.
 Determining the winner is just a matter of choosing the optimal route.
 
-![Min Max](img/minmax.png)
+![Min Max](https://github.com/vAlmaraz/ai/blob/master/img/minmax.png)
 
 # Odds and probability
 
@@ -55,7 +55,7 @@ posterior odds = likelihood ratio of a new situation * prior odds
 - Produces labels from a fixed set of alternatives (classes)
 - Used for example to predict customer behaviors, similar to others who bought the same
 
-![Nearest Neighbor](img/nearest.png)
+![Nearest Neighbor](https://github.com/vAlmaraz/ai/blob/master/img/nearest.png)
 
 ## Linear Regression
 
@@ -63,7 +63,7 @@ posterior odds = likelihood ratio of a new situation * prior odds
 - An increment in the result when an input specification (coefficient or weight) is increased on a fixed quantity, is always the same
 - The learning technique consists of finding the coefficients from data about tons of results
 
-![Linear Regression](img/regression.png)
+![Linear Regression](https://github.com/vAlmaraz/ai/blob/master/img/regression.png)
 
 ## Logistic regression
 
