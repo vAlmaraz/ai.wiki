@@ -1,8 +1,11 @@
 # Machine Learning: Supervised algorithms
 
+The model is trained using predefined input data and the expected output.
+
 ## Classification
 
 Discrete responses. They separate elements into categories.
+Example: spam emails.
 
 ### K Nearest Neighbor (KNN)
 
@@ -42,6 +45,7 @@ Discrete responses. They separate elements into categories.
 ## Regression
 
 Continuous responses.
+Example: predicting temperature.
 
 ### Linear regression
 
