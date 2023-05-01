@@ -67,7 +67,7 @@ Example: predicting temperature.
 
 - When: response variables have non-normal distributions, such as a response variable that is always expected to be positive
 
-## Regression true
+## Regression tree
 
-- When: predictors are categorical (discrete) or behave nonlinearly
+- When: need to predict continuous responses; predictors are categorical (discrete) or behave nonlinearly
 
