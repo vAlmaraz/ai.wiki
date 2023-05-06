@@ -239,3 +239,90 @@ dates <- as.Date(strDates, "%m/%d/%Y")
 # Convert dates to strings
 strDates <- as.character(dates)
 ```
+
+# Data import
+
+Common functions:
+- getwd()
+- setwd()
+- dir()
+- file.path()
+
+Common parameters:
+- stringAsFactors. Set FALSE in order to review data first
+- colClasses. Example: `read.delim(path_file, stringsAsFactors = FALSE, colClasses = c("character","numeric", "character", "NULL", "NULL", "NULL"))`
+
+## Plain text
+
+```
+setwd(getwd())
+file_txt<- file.path("datasetS", "file.txt")
+raw_data <- read.delim(file_txt, stringsAsFactors = FALSE)
+str(raw_data)
+```
+
+## Plain text separated by tabs
+
+```
+setwd(getwd())
+path_file <- file.path("datasetS", "file_tabs.txt")
+raw_data <- read.table(path_file, stringsAsFactors = FALSE, header = TRUE, sep = "/")
+str(raw_data)
+```
+
+## CSV
+
+```
+setwd(getwd())
+path_file <- file.path("datasetS", "file.csv")
+raw_data <- read.csv(path_file, stringsAsFactors = FALSE)
+str(raw_data)
+```
+
+Usual error:
+_Error in read.table(file = file, header = header, sep = sep, quote = quote, : more columns than column names_
+
+This is because using different separator, such as ; instead of , or dot.
+
+## Excel
+
+```
+library(readxl)
+setwd(getwd())
+path_file <- file.path("datasetS", "file.xlsx")
+excel_sheets(path_file)
+# or
+sheet1 <- read_excel(path_file, sheet = 1)
+sheetName <- read_excel(path_file, sheet = "name")
+```
+
+DON'T use gdata for excel files, as it's not very efficient and requires an additional driver.
+
+## Json
+
+```
+library(jsonlite)
+fromJSON("http://www.omdbapi.com/?apikey=ff21610b&i=tt0079945&r=json")
+$Title
+[1] "Star Trek: The Motion Picture"
+$Year
+[1] "1979"
+$Rated
+[1] "G"
+$Released
+[1] "08 Dec 1979"
+```
+
+## Databases
+
+Requires DBIDriver:
+`install.packages(“RMySQL”)`
+
+```
+library(DBI)
+con <- dbConnect(RMySQL::MySQL(), dbase=“database_name”,host=“address.com”, port=3306, user=“Spock”, password=“1701-A”)
+table_names <- dbListTables(con)
+table <- dbReadTable(“Table1”)
+result <- dbSendQuery(con, "SELECT * FROM table WHERE condicion > 1")
+dbDisconnect(con)
+```
