@@ -65,6 +65,9 @@ Basic functions:
 - as.integer()
 - as.logical()
 - as.complex()
+- as.vector()
+- as.matrix()
+- as.data.frame()
 
 # Vectors
 
@@ -118,5 +121,121 @@ Access specific possitions:
 - x[c(1,3:4)] = 3rd and 4th col elements from row 1
 - x[c(-3,-4)] = everything unless 3rd and 4th elements
 
-Subsets
-- array[filter]. Example: 
+# Subsets
+
+```
+# Select id, time, x1 variables
+myvars <- c("id", "time", "x1")
+newdata1 <- mydata[myvars]
+
+# Another way
+myvars <- paste("x", 1:2, sep="")
+newdata2 <- mydata[myvars]
+
+# Select 3rd to 4th elements of first row
+newdata3 <- mydata[c(1,3:4)]
+
+# Exclude id, time, x1 variables
+myvars <- names(mydata) %in% c("id",
+"time", "x1")
+newdata4 <- mydata[!myvars]
+
+# Exclude 3rd and 4th variables
+newdata5 <- mydata[c(-3,-4)]
+
+# Remove x2 y x1 variables
+newdata1$id <- newdata1 $time <- NULL
+
+# Subset function
+newdata6 <- subset(mydata, x2 >= 4 | x1
+<6, select=c(id, time))
+```
+
+# Dataframes
+
+It's a matrix that can include data from different types-
+
+```
+d <- c(1,2,3,4)
+e <- c("red", "white", "red", NA)
+f <- c(TRUE,TRUE,TRUE,FALSE)
+
+mydata <- data.frame(d,e,f)
+names(mydata) <- c("ID","Color","Passed")
+
+# See from 1 to 3 columns
+mydata[1:3]
+
+ID Color Passed
+1 1 red TRUE
+2 2 white TRUE
+3 3 red TRUE
+4 4 <NA> FALSE
+
+# Columns ID and Age
+mydata[c("ID","Color")] 
+
+ID Color
+1 1 red
+2 2 white
+3 3 red
+
+# Show specific variable
+mydata$Passed
+
+[1] TRUE TRUE TRUE FALSE
+
+# Merging two dataframes by ID
+total <- merge(dataframeA,dataframeB,by="ID")
+
+# Merging two dataframes by ID and Country
+total <- merge(dataframeA,dataframeB,by=c("ID","Country"))
+total <- rbind(dataframeA,dataframeB)
+```
+
+# Lists
+
+```
+w <- list(name="Spock", mynumbers=a,mymatrix=y, age=135.3)
+
+# Example list containing two lists
+v <- c(list1,list2)
+
+# Select specific elements using [[]]
+mylist[[2]] # second element in the list
+mylist[["mynumbers"]] # by name
+```
+
+# Factors
+
+```
+# Variable gender with 20 "male" entries and 30 "female" entries
+gender <- c(rep("male",20), rep("female",30))
+gender <- factor(gender)
+
+# Stores gender as 20 1s and 30 2s and associates 1=female, 2=male internally (alphabetically)
+# R now treats gender as a nominal variable
+summary(gender)
+
+# Variable rating coded as "large", "medium","small'
+rating <- ordered(rating)
+
+# Recodes rating to 1,2,3 and associates 1=large, 2=medium, 3=small internally
+# R now treats rating as ordinal
+```
+
+# Dates
+
+```
+today <- Sys.Date()
+
+format(today, format="%B %d %Y")
+[1] "march 04 2018"
+
+# Convert string to date with format 'mm/dd/yyyy'
+strDates <- c("01/05/1965", "08/16/1975")
+dates <- as.Date(strDates, "%m/%d/%Y")
+
+# Convert dates to strings
+strDates <- as.character(dates)
+```
