@@ -9,6 +9,16 @@ dimension
 - Dimensionality reduction: input data is grouped into subspaces
 - Feature extraction: creating new attributes from original ones, reducing the number of attributes
 
+Distance measures:
+
+They must meet three characteristics: non negative, symmetry and triangle inequality (shortest path).
+- Euclidean distance: ordinary distance, distance between A and B is the distance between xA and xB, and yA and yB. Downside: it doesn't take into account x and y measure units.
+- Gaussian distance: normalize measure units in order to improve Euclidean distance. Downside: it doesn't take into account dependencies between variables.
+- Mahalanobis distance: corrects the Gaussian dependencies issue
+- Manhattan
+- Pearson correlation
+- Kendall correlation
+
 # K-Means
 
 - When: data mining; the number of clusters is known
