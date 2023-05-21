@@ -4,6 +4,7 @@
 - [Machine Learning: Non supervissed algorithms](/vAlmaraz/ai/wiki/Machine-Learning:-Non-supervised-algorithms)
 - [Machine Learning: Reinforcement learning](/vAlmaraz/ai/wiki/Machine-Learning:-Reinforcement-learning)
 - [Machine Learning: Performance estimation](/vAlmaraz/ai/wiki/Machine-Learning:-Performance-estimation)
+- [Machine Learning: Deep learning](/vAlmaraz/ai/wiki/Machine-Learning:-Deep-learning)
 - [Machine Learning Diagrams](/vAlmaraz/ai/wiki/Machine-Learning-Diagrams)
 
 # Programming
